@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  service-auth:
+    build: .
+    environment:
+      # Set DATABASE_URL to point to your existing MySQL instance.
+      # Example: mysql+pymysql://root:password@host.docker.internal:3306/soukoul_dev
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      INIT_DB_FROM_SQL: '${INIT_DB_FROM_SQL}'
+    network_mode: host

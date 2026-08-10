@@ -1,0 +1,52 @@
+# gateway/src/main/resources/application.yml
+server:
+  port: 8080
+
+spring:
+  application:
+    name: soukoul-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            # Route de santé publique
+            - id: health-route
+              uri: http://httpbin.org:80
+              predicates:
+                - Path=/health
+              filters:
+                - SetPath=/get
+
+            # (removed mock for auth) - real service 'auth' is configured below
+            # Route mock pour le service classes  
+            - id: classes-service-mock
+              uri: http://httpbin.org:80
+              predicates:
+                - Path=/api/classes/**
+              filters:
+                - SetPath=/anything/classes
+                - AddRequestHeader=X-Gateway, soukoul
+            # route for auth service
+            - id: auth
+              uri: http://127.0.0.1:8000
+              predicates:
+                - Path=/api/auth/**
+              filters:
+                - StripPrefix=2
+
+# Actuator endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: always
+
+# Logging
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    reactor.netty: DEBUG

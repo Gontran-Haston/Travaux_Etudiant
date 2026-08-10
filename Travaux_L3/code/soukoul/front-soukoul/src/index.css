@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Systeme de design management pour l'app soukoul
+   Colors: Royal Blue (#162660), Powder Blue (#D0E6FD), Warm Beige (#F1E4D1)
+   Toutes les couleurs doivent etre en HSL
+*/
+
+@layer base {
+  :root {
+    /* Royal Blue as primary - #162660 -> HSL 230 66% 23% */
+    --background: 38 54% 96%;
+    --foreground: 230 66% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 230 66% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 66% 15%;
+
+    /* Royal Blue */
+    --primary: 230 66% 23%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Powder Blue - #D0E6FD -> HSL 213 92% 90% */
+    --secondary: 213 92% 90%;
+    --secondary-foreground: 230 66% 15%;
+
+    /* Warm Beige - #F1E4D1 -> HSL 38 54% 88% */
+    --muted: 38 54% 88%;
+    --muted-foreground: 230 40% 35%;
+
+    --accent: 213 80% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 30% 85%;
+    --input: 230 30% 90%;
+    --ring: 230 66% 23%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 45 100% 50%;
+    --warning-foreground: 230 66% 15%;
+    
+    --info: 213 92% 60%;
+    --info-foreground: 0 0% 100%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(230 66% 23%), hsl(230 66% 35%));
+    --gradient-secondary: linear-gradient(135deg, hsl(213 92% 90%), hsl(213 80% 85%));
+    --gradient-bg: linear-gradient(180deg, hsl(38 54% 96%), hsl(38 54% 92%));
+    
+    --shadow-soft: 0 4px 20px -2px hsl(230 66% 23% / 0.1);
+    --shadow-medium: 0 8px 25px -5px hsl(230 66% 23% / 0.15);
+    --shadow-strong: 0 15px 35px -5px hsl(230 66% 23% / 0.2);
+
+    --radius: 0.75rem;
+
+    /* Sidebar with Royal Blue */
+    --sidebar-background: 230 66% 20%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 213 92% 85%;
+    --sidebar-primary-foreground: 230 66% 15%;
+    --sidebar-accent: 230 50% 30%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 230 50% 30%;
+    --sidebar-ring: 213 92% 85%;
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .dark {
+    --background: 230 50% 8%;
+    --foreground: 38 54% 95%;
+
+    --card: 230 50% 12%;
+    --card-foreground: 38 54% 95%;
+
+    --popover: 230 50% 12%;
+    --popover-foreground: 38 54% 95%;
+
+    --primary: 213 92% 75%;
+    --primary-foreground: 230 66% 15%;
+
+    --secondary: 230 40% 20%;
+    --secondary-foreground: 38 54% 95%;
+
+    --muted: 230 30% 18%;
+    --muted-foreground: 38 40% 70%;
+
+    --accent: 213 70% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 40% 25%;
+    --input: 230 40% 25%;
+    --ring: 213 92% 75%;
+
+    --sidebar-background: 230 66% 12%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 213 92% 80%;
+    --sidebar-primary-foreground: 230 66% 15%;
+    --sidebar-accent: 230 50% 25%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 230 50% 20%;
+    --sidebar-ring: 213 92% 80%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

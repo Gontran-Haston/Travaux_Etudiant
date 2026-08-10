@@ -1,0 +1,41 @@
+{
+  "etats": [
+    {
+      "id": 0,
+      "initial": true,
+      "final": false,
+      "transitions": [
+        {
+          "cible": 1,
+          "symbole": "a"
+        },
+        {
+          "cible": 2,
+          "symbole": "b"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "initial": false,
+      "final": false,
+      "transitions": [
+        {
+          "cible": 1,
+          "symbole": "a"
+        },
+        {
+          "cible": 2,
+          "symbole": "b"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "initial": false,
+      "final": true,
+      "transitions": [
+      ]
+    }
+  ]
+}

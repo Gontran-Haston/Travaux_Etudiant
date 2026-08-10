@@ -1,0 +1,21 @@
+[project]
+name = "service-courseplanning"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "EnamSon",email = "junior.enama@facsciences-uy1.cm"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi (>=0.119.0,<0.120.0)",
+    "sqlalchemy (>=2.0.44,<3.0.0)",
+    "ortools (>=9.14.6206,<10.0.0)"
+]
+
+[tool.poetry]
+packages = [{include = "service_courseplanning", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

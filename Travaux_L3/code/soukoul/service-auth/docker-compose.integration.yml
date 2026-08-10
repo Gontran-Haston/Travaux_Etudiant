@@ -1,0 +1,20 @@
+version: '3.8'
+services:
+  gateway:
+    build: ../gatway
+    volumes:
+      - ../gatway/target:/app/target:ro
+    network_mode: host
+    environment:
+      - SPRING_PROFILES_ACTIVE=local
+
+  service-auth:
+    build: .
+    network_mode: host
+    environment:
+      # Use the DATABASE_URL from the root .env which should point to the host MySQL
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      INIT_DB_FROM_SQL: '${INIT_DB_FROM_SQL}'
+    volumes:
+      - ../init.sql:/init.sql:ro

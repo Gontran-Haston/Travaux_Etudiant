@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  # === FRONTEND ===
+  frontend:
+    build: ../frontend
+    container_name: soukoul-frontend
+    ports:
+      - "3000:80"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8080/api
+    networks:
+      - soukoul-net
+
+  # === API GATEWAY ===
+  gateway:
+    build: ../gateway
+    container_name: soukoul-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - JWT_SECRET=${JWT_SECRET}
+      - REDIS_HOST=redis
+    networks:
+      - soukoul-net
+    depends_on:
+      - redis
+
+  # === SERVICES AUTH & ADMIN ===
+  service-auth:
+    build: ../service-auth
+    container_name: service-auth
+    environment:
+      - DATABASE_URL=mysql+pymysql://${DB_USER}:${DB_PASSWORD}@mysql:3306/${DB_NAME}
+      - JWT_SECRET=${JWT_SECRET}
+    networks:
+      - soukoul-net
+
+  # ... (autres services similaires)
+
+  # === INFRASTRUCTURE ===
+  redis:
+    image: redis:alpine
+    container_name: redis-cache
+    command: redis-server --requirepass ${REDIS_PASSWORD}
+    networks:
+      - soukoul-net
+
+networks:
+  soukoul-net:
+    driver: bridge

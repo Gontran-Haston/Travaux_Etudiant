@@ -1,0 +1,13 @@
+{
+  "name": "soukoul",
+  "scripts": {
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:auth": "cd service-auth && uvicorn app.main:app --reload --port 8001",
+    "dev:classes": "cd service-classes && uvicorn app.main:app --reload --port 8002",
+    "dev:services": "concurrently 'npm run dev:auth' 'npm run dev:classes' 'npm run dev:grades'",
+    "dev:gateway": "cd gateway && ./mvnw spring-boot:run",
+    "docker:infra": "docker-compose -f infrastructure/docker-compose.local.yml up -d",
+    "test:all": "npm run test:frontend && npm run test:services",
+    "db:init": "mysql -u root -p < init.sql"
+  }
+}
